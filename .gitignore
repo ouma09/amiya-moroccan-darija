@@ -1,0 +1,18 @@
+# Raw datasets (large; redistribute only per their licenses)
+Atlaset/
+Casablanca/
+DoDa/
+*.parquet
+
+# Generated training data (rebuild with prepare_data.py)
+data/*
+!data/stats.json
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets
+.env
+tokens.py

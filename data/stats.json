@@ -1,0 +1,37 @@
+{
+  "sft_train": 117809,
+  "sft_dev": 1189,
+  "sft_tasks": {
+    "mt_ary2en": 46872,
+    "chat_en2ary": 8190,
+    "mt_en2ary": 46850,
+    "chat_ary": 15897
+  },
+  "mt_dev": 500,
+  "cpt_text": 92721,
+  "cpt_sources": {
+    "atlasia/Social_Media_Darija_DS/default": 6174,
+    "atlasia/Social_Media_Darija_DS/facebook_comments": 25635,
+    "atlasia/Social_Media_Darija_DS/facebook_uncleand_posts": 2243,
+    "atlasia/Moroccan-Darija-Wiki-Audio-Dataset": 540,
+    "atlasia/Moroccan-Darija-Wiki-Dataset": 9259,
+    "atlasia/moroccan_darija_domain_classifier_dataset": 48348,
+    "Casablanca": 522
+  },
+  "cpt_chars": 16202891,
+  "chat_dropped": {
+    "no_pair": 8497,
+    "not_darija_answer": 990,
+    "overlaps_eval_prompt": 12,
+    "too_long": 8
+  },
+  "text_dropped": {
+    "not_darija:atlasia/Social_Media_Darija_DS/default": 4041,
+    "short_or_dup": 12862,
+    "not_darija:atlasia/Social_Media_Darija_DS/facebook_comments": 21425,
+    "not_darija:atlasia/Social_Media_Darija_DS/facebook_uncleand_posts": 759,
+    "not_darija:atlasia/Moroccan-Darija-Wiki-Audio-Dataset": 11,
+    "not_darija:atlasia/Moroccan-Darija-Wiki-Dataset": 201,
+    "not_darija:atlasia/moroccan_darija_domain_classifier_dataset": 4474
+  }
+}
