@@ -1,11 +1,11 @@
 {
-  "sft_train": 117809,
-  "sft_dev": 1189,
+  "sft_train": 117708,
+  "sft_dev": 1188,
   "sft_tasks": {
-    "mt_ary2en": 46872,
-    "chat_en2ary": 8190,
-    "mt_en2ary": 46850,
-    "chat_ary": 15897
+    "mt_ary2en": 46877,
+    "mt_en2ary": 46882,
+    "chat_en2ary": 8151,
+    "chat_ary": 15798
   },
   "mt_dev": 500,
   "cpt_text": 92721,
@@ -21,7 +21,8 @@
   "cpt_chars": 16202891,
   "chat_dropped": {
     "no_pair": 8497,
-    "not_darija_answer": 990,
+    "not_darija_answer": 986,
+    "web_search_or_citations": 106,
     "overlaps_eval_prompt": 12,
     "too_long": 8
   },

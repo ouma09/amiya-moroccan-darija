@@ -40,6 +40,8 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 CJK_RE = re.compile(r"[぀-ヿ一-鿿가-힯]")
 URL_RE = re.compile(r"https?://\S+|www\.\S+")
 WS_RE = re.compile(r"[ \t]+")
+WEB_SEARCH_RE = re.compile(r"web search results|نتائج البحث", re.IGNORECASE)
+BROKEN_CITE_RE = re.compile(r"\[\[\d+\]\(")
 
 # Frequent Darija function words / markers vs. frequent MSA-only markers.
 # Used to drop texts that are clearly MSA (ADI2 rewards dialectal output).
@@ -246,6 +248,13 @@ def build_chats(atl, rng, en_prompt_frac, max_chars, max_turns, eval_prompts=())
         clean_turns = clean_turns[: 2 * max_turns]
         if not clean_turns:
             dropped["no_pair"] += 1
+            continue
+
+        # junk: ShareGPT "web search results" prompts and answers with broken citation links
+        user_txt = " ".join(t[1] + " " + t[2] for t in clean_turns if t[0] == "user")
+        asst_txt = " ".join(t[1] for t in clean_turns if t[0] == "assistant")
+        if WEB_SEARCH_RE.search(user_txt) or BROKEN_CITE_RE.search(asst_txt):
+            dropped["web_search_or_citations"] += 1
             continue
 
         # quality: every assistant answer must look like Darija in Arabic script
